@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationShell } from "@/components/shell/ApplicationShell";
 import { ProductCatalogue } from "@/components/catalogue/ProductCatalogue";
+import { ProductCatalogueFilters } from "@/components/catalogue/ProductCatalogueFilters";
 import { PublicRouteSurface } from "@/components/routes/PublicRouteSurface";
 import { buildCanonicalUrl } from "@/lib/site";
 import { wellnessThemeContent } from "@/components/ui/objects/wellnessThemeContent";
@@ -90,6 +91,19 @@ export default function ProductsPage() {
           </h2>
           <ProductCatalogue state="ready" />
         </div>
+
+        {/* Filtered catalogue with category, sort, and stock filters */}
+        <section className={shared.section} aria-labelledby="browse-catalogue">
+          <div>
+            <h2 className={shared.sectionTitle} id="browse-catalogue">
+              Browse the full catalogue
+            </h2>
+            <p className={shared.sectionLead}>
+              Filter by category, sort by price or rating, and narrow by availability to find exactly what you need.
+            </p>
+          </div>
+          <ProductCatalogueFilters />
+        </section>
       </PublicRouteSurface>
     </ApplicationShell>
   );
